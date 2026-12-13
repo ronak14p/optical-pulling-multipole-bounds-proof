@@ -1,0 +1,259 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\title{Optical pulling at finite multipole order\\[4pt]\large A sharp distinction between aperture and cone angle}
+\author{Ronak Patel (Avon Labs)}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The best scattered axial cosine is the largest zero of \(P_L^{(0,2)}\). It bounds pulling efficiency on a single cone. On any cap of positive width an aperture-only exclusion fails even for a single electric dipole, and the extinction-normalized supremum is infinite. A power-normalized bound survives. For cone illumination the sharp passive cross-section at order two has a transition from one active block to two at \(\mathrm{NA}=2/\sqrt5\), with endpoint degeneracies. Sections 5--7 give algebraic recipes and attaining operators.
+\end{abstract}
+
+\textbf{Scope.} All sharpness claims about scatterers below concern the full passive channel model at one frequency. They do not imply synthesis by a local dielectric body. An exact multipole cutoff is an assumption, with no uncontrolled substitution of a small tail for zero.
+
+
+\section{Momentum, power and the passive model}
+Use peak phasors with time dependence \(e^{-i\omega t}\), vacuum impedance \(Z\), speed \(c\), wavenumber \(k=2\pi/\lambda\), direction \(n\), and \(x=n_z\). The Hilbert space is transverse complex vector fields on the unit sphere with solid-angle measure and inner product conjugate-linear on the left. Write \(Xf=xf\), \(P\) for orthogonal projection to orders 1 through \(L\) and \(G=PXP|_{\mathrm{ran} P}\).
+
+Let the incident field be \(E(r)=\int f(n)e^{ikn\cdot r}\,d\Omega\), with magnetic spectrum \(n\times f/Z\). For smooth \(f\), azimuthal averaging about the observation direction and integrating by parts in the axial cosine gives the large-radius electric field
+\[
+ \frac{\lambda}{iR}\big[e^{ikR} f(n)-e^{-ikR}f(-n)\big]+O(R^{-2}).
+\]
+
+
+The magnetic terms are the corresponding cross products with \(\pm n/Z\). Put the outgoing scattered coefficient \(d\) in the same units as \(f\). The time-averaged stress is
+\(\tfrac12\Re[\epsilon EE^*+\mu HH^*-(\epsilon|E|^2+\mu|H|^2)I/2]\).
+Its radial traction for transverse traveling terms is inward, with magnitude the sum of their intensities divided by c. The electric and magnetic standing-wave cross terms cancel. Subtracting the free-field integral and using the radial Poynting flux gives, with \(K=\lambda^2/(2Z),\ a=Pf,\ b=PXf\),
+\[
+ \begin{gathered} P_{\rm sca}/K=\|d\|^2,\quad P_{\rm ext}/K=-2\Re a^*d,\\
+ P_{\rm abs}=P_{\rm ext}-P_{\rm sca},\quad
+ -cF_z/K=d^*Gd+2\Re b^*d.\end{gathered} \tag{1}
+\]
+
+
+Density extends these formulas to square-integrable spectra. For a forward beam the power through a transverse plane is \(K\|f\|^2\) by transverse Parseval, since \(d^2 k_\perp=k^2 x\,d\Omega\) cancels the flux cosine. For distributional rings use smooth approximations converging weakly as measures. The finite moments in (1) converge, as do fields on compact surfaces. One must subtract the free field before taking this limit.
+
+\textbf{Lemma 1. Passive realization.} Write \(d=2Ta\), \(S=I+2T\). Contractivity gives \(\Re T+T^*T\preceq0\), where Re denotes the Hermitian part. Even if only the range of the scattered response is assumed truncated for all inputs, the discarded-input block must vanish by contractivity, since an input orthogonal to \(P\) already passes unchanged in that complement. For one excitation the \textbf{exact} constraint is
+\[
+ D=\|d\|^2+2\Re a^*d\le0. \tag{2}
+\]
+Indeed send \(a/\|a\|\) to \((a+d)/\|a\|\), annihilating its orthogonal complement inside \(P\). At equality extend the isometry to a unitary instead. Take identity outside \(P\). Zero input forces zero output change. This proves sufficiency for a full operator, without any reciprocity or material assumption.
+
+
+\section{Maxwell blocks}
+\textbf{Lemma 2. Helicity reduction.} Take normalized spherical harmonics \(Y_{lm}\propto e^{im\phi}P_l^{|m|}(x)\). Use outgoing electric patterns \(N=\nabla_S Y/\sqrt{l(l+1)}\), \(M=i n\times N\). These are the transverse radiation patterns of the two curl-related Maxwell multipoles after phase choice, since the outgoing curl divided by \(k\) tends to \(i n\times\). Integration by parts using the spherical Laplacian gives orthonormal gradients, and rotated gradients have zero surface divergence. The helicity combination \((N+\sigma M)/\sqrt2\) is along \((e_\theta+i\sigma e_\phi)/\sqrt2\). Its angular factor is proportional to
+\[
+ e^{im\phi}\left[-\sqrt{1-x^2}\,\partial_x+\frac{\sigma m}{\sqrt{1-x^2}}\right]P_l^{|m|}(x).
+\]
+
+
+For \(r=|m|>0\) substitute \(P_l^r\propto(1-x^2)^{r/2}P_l^{(r)}\) with the parenthesized superscript here denoting differentiation. The numerator after factoring \((1-x^2)^{(r-1)/2}\) is
+\((rx+\sigma m)P_l^{(r)}-(1-x^2)P_l^{(r+1)}\).
+It contains the factor \(x+\sigma\operatorname{sgn}m\), leaving degree \(l-r\). For zero \(m\) one has a square-root factor times degree \(l-1\). Consequently with
+\[
+ h=\max(1,|m|),\quad A=|m-\sigma|,\quad B=|m+\sigma|,\quad w=(1-x)^A(1+x)^B
+\]
+the normalized factors are \(e^{im\phi}\sqrt{w/(2\pi)}p_{l-h}(x)\), where \(p\) are positive-leading orthonormal Jacobi polynomials by uniqueness. A common sign per block is immaterial. The two helicities may use opposite common signs, absorbed into incident coordinates. The relative sign does not vary with \(l\), as seen from the leading term.
+
+\textbf{Proof of the matrix formula.} Circular polarization and Fourier orthogonality eliminate every other block. Multiplication by \(x\) is tridiagonal by degree and symmetry. Its entries are
+\[
+ G_{ll}=\frac{m\sigma}{l(l+1)},\qquad G_{l-1,l}=G_{l,l-1}
+ =\sqrt{\frac{(l^2-m^2)(l^2-1)}{l^2(4l^2-1)}}. \tag{3}
+\]
+
+
+For detail, Rodrigues' formula is \(P_j^{(A,B)}=(-1)^j(w2^j j!)^{-1}\partial_x^j[w(1-x^2)^j]\).
+Leibniz expansion gives coefficients \(2^{-j}\binom{j+A}{i}\binom{j+B}{j-i}\) on \((x-1)^{j-i}(x+1)^i\). Thus the leading coefficient is \(k_j=2^{-j}\binom{2j+A+B}{j}\) and the monic subleading coefficient is \(s_j=j(A-B)/(2j+A+B)\). Integrating by parts \(j\) times against itself gives squared norm \(H_j=k_j2^{-j}\int w(1-x^2)^jdx\), an elementary beta integral. Substitution into \(s_j-s_{j+1}\) and \((k_{j-1}/k_j)\sqrt{H_j/H_{j-1}}\) gives (3). 
+
+Returning to \(N\),\(M\) converts the signed diagonal into the equal-order off-diagonal coupling \(m/[l(l+1)]\) and leaves adjacent orders uncoupled across types. \textbf{Rationality correction.} The orthonormal matrix contains radicals, for example \(\sqrt{3/20}\). Monic polynomial coordinates give a rational similar matrix with neighboring entries 1 and the square in (3), self-adjoint in its weighted metric.
+
+
+\section{Global extremum and scalar comparison}
+\textbf{Theorem 1. Extremal Maxwell channels.} The largest scattered axial cosine is the largest zero of \(P_L^{(0,2)}\). The characteristic polynomial of a block is monic Jacobi of degree \(L-h+1\), by the same three-term recurrence with initial values 1 and \(x\) minus the first diagonal. Its eigenvalues are simple since the first component determines every subsequent one. In a block the quotient is the mean of \(x\) with density \(w|p|^2\), \(\deg p\le L-h\).
+
+\textbf{Proof.} For fixed \(h\) the forward sign maximizes the quotient. More generally increasing \(B\) and decreasing \(A\) by the same positive amount strictly increases every fixed polynomial'\(s\) mean, by positive covariance of \(x\) with the strictly increasing weight ratio (integrate the product of their differences over two independent draws). The zero-\(m\) weight \((1-x^2)\) therefore loses to \((1+x)^2\). 
+
+For odd \(h>1\) the forward weight is \((1+x)^2(1-x^2)^{h-1}\), so absorption of \((1-x^2)^{(h-1)/2}\) into \(p\) embeds the space into the leading block. The leading block'\(s\) extremizer cannot vanish at 1 (since \(P_L^{(0,2)}(1) = 1 \ne 0\) and \(g_L\) is simple). Indeed the leading eigenpolynomial is proportional to \(P_L^{(0,2)}(x)/(x-g_L)\) because multiplying it by \(x-g_L\) yields a polynomial orthogonal to all degrees below \(L\). For even \(h\) absorb \((1+x)(1-x^2)^{(h-2)/2}\) into \(p\) with base weight \(1-x^2\), already strictly inferior. All degree budgets are at most \(L-1\).
+
+Hence
+\[
+ g_L=\max\{x:P_L^{(0,2)}(x)=0\}
+\]
+has precisely two winning blocks \(m=\sigma=\pm1\), with their entire two-dimensional span optimal. Strict growth follows from irreducibility and principal-submatrix interlacing (a padded eigenvector fails the last row). The certificate gives primitive defining polynomials in descending order, with no irreducibility assumption. \textbf{Table 1.} Each lower endpoint below starts an enclosure of width \(10^{-15}\).
+
+\begin{center}\small
+\begin{tabular}{cll}\toprule
+\(L\)&Primitive coefficients (descending)&Lower endpoint\\\midrule
+1 & \(2, -1\) & 0.500000000000000\\
+2 & \(15, -10, -1\) & 0.754970354689117\\
+3 & \(28, -21, -6, 3\) & 0.854011951853700\\
+4 & \(105, -84, -42, 28, 1\) & 0.902998901106005\\
+5 & \(198, -165, -120, 90, 10, -5\) & 0.930842120163569\\
+6 & \(3003, -2574, -2475, 1980, 405, -270, -5\) & 0.948190889812665\\
+\bottomrule\end{tabular}\end{center}
+\textbf{Corollary 1. Scalar gap.} For scalar degree \(L\) the largest Legendre zero \(x_{L+1}\) strictly exceeds \(g_L\), since the scalar polynomial subspace divisible by \(1+x\) omits its extremizer, which is nonzero at \(-1\). More precisely with \(N=L+3/2\) and \(j_{0,1}\) the first positive zero of \(J_0\),
+\[
+ x_{L+1}-g_L=\frac{j_{0,1}^2}{2N^4}+O(N^{-6}),\qquad
+ 1-g_L=\frac{j_{0,1}^2}{2N^2}+O(N^{-4}).
+\]
+
+
+To see this, evaluate both polynomials at \(1-z^2/(2N^2)\). The binomial expansion above, or differentiation at 1, yields terms
+\[
+ \frac{(-z^2/4)^u}{(u!)^2}\prod_{i=0}^{u-1}(1-(i+s)^2/N^2),
+\]
+with \(s\) respectively 1/2 and 3/2, terminating at degree \(N-s\). The product equals 1 minus the sum of the subtracted quantities with remainder bounded by half their squared sum (the first two inclusion-exclusion bounds). Factorial tails beyond termination are smaller than any inverse power on compact \(z\) sets, also after differentiation. Thus the common limit is \(J_0\), and the electromagnetic minus scalar difference is \(-N^{-2}(D^2+D)J_0+O(N^{-4})\), \(D=(z/2)\partial_z\), since the sums differ by \(u(u+1)\). 
+
+The series gives \(D^2J_0=-z^2J_0/4\). The first zero exists since \((zJ_0')'=-zJ_0\) would otherwise force eventual logarithmic decrease below zero, and is simple by ODE uniqueness. Uniform derivative convergence locates the first roots near \(j_{0,1}\) with shifts of order \(N^{-2}\). Taylor expansion gives the electromagnetic \(z\) root larger by \(j_{0,1}/(2N^2)+O(N^{-4})\), as claimed.
+
+
+\section{Efficiency and the failure of an aperture-only threshold}
+\textbf{Theorem 2. Cone efficiency.} Put \(q=\sqrt{1-\mathrm{NA}^2}\). On a \textbf{single cone} \(x=q\), \(b=qa\). At positive extinction and prescribed \(0\le\alpha=P_{\rm abs}/P_{\rm ext}<1\),
+\[
+ \sup \frac{-cF_z}{P_{\rm ext}}=(1-\alpha)g_L-q.
+\]
+Hence pulling is possible exactly when \(q<g_L\) and \(\alpha<1-q/g_L\). Equality is zero efficiency. 
+
+For a desired unit pattern \(u\) with nonzero overlap, choose its phase so \(u^*a>0\) and take \(d=-2(1-\alpha)(u^*a)u\). The operator \(S=I-2(1-\alpha)uu^*\) is contractive, lossless for zero absorption. Choose the matching Fourier and helicity ring. The overlap with the leading pattern is its evaluation at \(q\), so at a lower zero of the same Jacobi polynomial exact attainment fails for every such ring. Perturb \(u\) toward \(a\) to approach the supremum. A lossless operator cannot realize positive absorption.
+
+\textbf{Counterexample 1. Coherent illumination.} On the \textbf{cap} \(x\ge q\), (1) has no positive extinction measure in general. Take an electric dipole polarized along \(y\) and two incident waves in the xz plane with \(y\) electric polarization and axial cosines \(q\le p<r<1\). Choose amplitudes \(1+M,-M\). The dipole projection is fixed and its \(x\)-weighted projection is multiplied by \(p-M(r-p)\). Its scattered mean is zero. The preceding rank-one \(S\) on this dipole therefore gives efficiency \(M(r-p)-p\) at every prescribed \(\alpha<1\). For example \(p=3/4,r=7/8,M=7\) gives \(+1/8\) below the single-cone dipole threshold. 
+
+Smooth patches give the same conclusion with finite power by continuity, or by using disjoint patches polarized along the transverse projection of \(y\), normalizing each dipole overlap to one and replacing \(p\),\(r\) by their distinct weighted means. Rescaling total power leaves efficiency unchanged. Thus no positive-width cap excludes pulling, even arbitrarily near full absorption. This is a local axial force statement, without a claim of sustained transport over a propagation distance.
+
+
+\section{Sharp incident-power bound on a cap}
+\textbf{Theorem 3. Cap optimum.} For a unit-norm cap input, subtract \(t\) times (2) from the objective (1). Completing the square for \(t>g_L\) yields the upper bound
+\[
+ \Phi_f(t)=(b-ta)^*(tI-G)^{-1}(b-ta),\qquad d_t=(tI-G)^{-1}(b-ta).
+\]
+The derivative is \(-D(d_t)\) by stationarity. Each function is convex as a supremum of affine functions. Therefore the exact maximum of \(-cF_z/P_{\rm inc}\) over inputs and scatterers is
+\[
+ \begin{gathered}\min_{t>g_L}\max_{m,\sigma}\lambda_{\max}\left[B_{m\sigma}(t),\ tI-G_{m\sigma}\right],\\
+ B_{ij}=\int_q^1 (x-t)^2 w(x)p_{i-h}(x)p_{j-h}(x)\,dx.\end{gathered} \tag{4}
+\]
+
+
+Here the pair denotes generalized eigenvalues. This follows for the upper bound by exchanging the nonzero spectra of \(U^*U\) and \(UU^*\) for \(U=(tI-G)^{-1/2}P(X-t)\) restricted to the cap. The maximum diverges at the left endpoint by testing the leading pattern, whose weighted square integral is positive on every open cap. It diverges at infinity by choosing any nonzero projection. The input space reduces to the span of the restricted patterns and \(x\) times them since orthogonal components are invisible.
+
+\textbf{Proof of attainment.} For sharpness, at the interior minimum the smallest and largest derivatives among maximizing inputs bracket zero. Indeed one-sided derivatives of the maximum are the extrema of the active derivatives by uniform Taylor expansion and compactness of the unit sphere in this finite span, taking convergent subsequences of maximizing inputs. The active unit vectors form the sphere of a top eigenspace, so continuity gives one with derivative zero. Equations (1)--(2) then attain the bound with a unitary \(S\). Concretely a generalized top eigenvector \(y\) gives input proportional to \((x-t)y(n)\) on the cap, where \(y\) denotes its pattern. Combine active vectors to zero the derivative.
+
+\textbf{Exact algebraic evaluation for L=1,2.} Use \(j=m\sigma\). The one-dimensional dipole blocks have \(G=j/2\), densities \(W_{\pm1}=3(1\pm x)^2/8,\ W_0=3(1-x^2)/4\). For \(L=2\) add a second coordinate in these blocks with \(G_{22}=j/6\), \(G_{12}=\sqrt{v},\ v=(4-j^2)/20\). Replace \(W\) by
+\[
+ W_j(x)\begin{pmatrix}1&u\\u&u^2\end{pmatrix},\quad u=(x-j/2)/\sqrt v.
+\]
+The remaining blocks \(j=\pm 2\) have \(G=j/6\), \(W_j=5(1-x^2)(1+jx/2)^2/8\). These follow immediately by normalizing (3) and the degree-zero weights. Integrate each monomial \(x^k\) in \((x-t)^2W\) as \((1-q^{k+1})/(k+1)\). 
+
+The following finite root prescription removes the minimization in (4), including ties. Form the product of \(\det[z(tI-G)-B]\) over blocks. At the given \(q\) take distinct irreducible factors over the real algebraic coefficient field generated by \(q\) and the radicals (equivalently use its real closure). Discard factors independent of \(z\) with no root on the domain. Collect real \(t\) above \(g_L\) from pairwise \(z\)-resultants and from the \(z\)-resultants of each factor with its \(z\) and \(t\) derivatives, skipping identically zero derivatives. 
+
+At each \(t\) take the greatest real \(z\) of the product and retain the least such value. A smooth simple active branch at a minimum has zero derivative, while crossings and singularities are captured by the other resultants. No horizontal factor exists because each generalized eigenvalue grows linearly at infinity by positive definiteness of the cap Gram matrix. Leading coefficients are nonzero on the domain. This proves a piecewise algebraic prescription without discretizing the cap. It is a dimensionless power ratio, distinct from the area below.
+
+\textbf{Fixed illumination.} For a fixed prescribed input the same square completion gives \(\inf_{t>g_L}\Phi_f(t)\) for nonzero \(a\). If the minimum is at the left limit, the singular numerator component vanishes there. Use the pseudoinverse solution at the endpoint and add any top-space vector needed to reach (2) with equality. More explicitly the limiting solution has top component \(-a_{\rm top}\), minimizes D along that affine space, and has \(D\le0\) by the right derivative. If \(a\) vanishes, (2) forces \(d\) zero and the infimum at infinity is zero.
+
+
+\section{Cone cross-section and exact mode transition}
+Use the ideal ring convention
+\[
+ E(r)=\int_0^{2\pi} e(\phi)e^{ikn(q,\phi)\cdot r}\,\frac{d\phi}{2\pi},
+ \qquad I_{\rm ring}=\int |e|^2\frac{d\phi}{4\pi Z}.
+\]
+This is an explicitly chosen RMS plane-wave amplitude reference, equal to the constituent intensity for constant magnitude. An ideal Bessel beam has no finite total incident power. This reference is neither the axial Poynting flux at the origin nor a unique universal definition of Bessel intensity. For a narrow ring of width \(\Delta x\) with constant spectral amplitude \(e/(2\pi\Delta x)\), total power is \(\lambda^2 I_{\rm ring}/(2\pi\Delta x)\). The ideal cross-section below is the corresponding leading coefficient. At \(q=0\) use the grazing limit.
+
+\textbf{Theorem 4. Ring optimum.} Define \(H=(-cF_z/I_{\rm ring})/(\lambda^2/(2\pi))\). For unit RMS \(e\), a Fourier-helicity coefficient of modulus one gives a vector \(a\) with \(4\pi aa^*=2W_j(q)\) in its block. Orthogonality gives arbitrary mixtures with squared amplitudes summing to one. Thus the sharp value in the pulling regime for \(L=1,2\) is
+\[
+ H_L=\min_{t>g_L}\max_j H_j(t),\qquad H_j(t)=\tfrac12(t-q)^2 h_j(t),\qquad
+ h_j=2\operatorname{tr}[(tI-G_j)^{-1}W_j(q)]. \tag{5}
+\]
+
+
+The previous proof applies, since the top eigenpattern has nonzero evaluation for these orders when \(0\le q<g_L\) (the other order-two zero is negative). Outside this regime the maximum is zero by transparency. For any active mixture choose \(d=-(t-q)(tI-G)^{-1}a\). If two branches with derivatives \(s_1<0<s_0\) are active, give branch 1 power fraction \(s_0/(s_0-s_1)\) and the remainder to branch 0. This implements the derivative condition and proves passivity at equality.
+
+\textbf{Dipole.} For \(q<1/2\), branch 1 alone is minimized at \(t=1-q\). There it dominates \(-1\) and the ratio of branch 0 to 1 is \((1-2q)/(1+q)\). Thus
+\[
+ H_1^{\rm opt}=\tfrac32(1/2-q)(1+q)^2.
+\]
+A dual dipole with both Mie coefficients \(-1\) attains this on a matching helicity input.
+
+\textbf{Dipole and quadrupole.} Write \(g=(5+2\sqrt{10})/15,\ r=1/\sqrt5,\ T=\sqrt{3/5}\). Define
+\[
+\begin{aligned}
+ D_1&=15t^2-10t-1,\quad N=(10q^2-10q+4)t-5q^2+8q-3,\\
+ C&=(25q^2-10q-5)t^2+10q(1-q)t+3-5q^2,\\
+ W&=((2N+(t-q)N')D_1-(t-q)ND_1')/2,
+\end{aligned}
+\]
+where primes differentiate in \(t\). Then
+\[
+ \boxed{H_2^{\rm opt}=\frac{15(1+q)^2(t-q)^2 N}{4D_1}}. \tag{6}
+\]
+For \(0\le q\le r\) take the unique root of C in \([T,1]\). For \(r<q<g\) take the unique root of \(W\) in \((g,1)\). For example \(q=3/5\) gives \(0.905430593621<t<0.905430593622\) and \(0.578479768186<H_2^{\rm opt}<0.578479768187\). At grazing the exact value is \(9\sqrt{3/5}/8\).
+
+\textbf{Proof of the branches.} Direct inversion gives
+\[
+ \begin{gathered}h_1=15(1+q)^2N/(2D_1),\quad h_0=15(1-q^2)(5q^2t+2q+t)/(2(5t^2-1)),\\
+ h_{\pm2}=15(1-q^2)(1\pm q)^2/(4(3t\mp1)).\end{gathered}
+\]
+The formula for \(-1\) is obtained from 1 by reversing \(q\),\(t\) and negating the result. Put \(F=5qt-q-t+1\), positive on \(g<t\le1\) except at \((q,t)=(0,1)\). Subtraction gives
+\[
+\begin{aligned}
+ h_1-h_0&=15(1+q)FC/[2(5t^2-1)D_1],\\
+ h_1-h_2&=15(1+q)^2 F(15qt-9q-9t+7)/[4(3t-1)D_1],\\
+ h_0-h_{-1}&=15(1-q)(5qt+q+t+1)(C+20qt(q+t))/[2(5t^2-1)(15t^2+10t-1)].
+\end{aligned}
+\]
+Also \(h_2>h_{-2}\). 
+
+For \(q\le r\), C has negative leading and positive constant coefficients, \(C(T)=(10-2\sqrt{15})q^2+(2\sqrt{15}-6)q\ge0\), \(C(1)=2(5q^2-1)\le0\). At the positive root \(15qt-9q-9t+7>0\) since it holds at \(q=0\) and substitution of \(t=(7-9q)/(9-15q)\) gives \(-2(15q^2-10q-1)^2/(9-15q)^2\) for C, never zero. For \(q\ge r\), C strictly increases with \(q\) on \(g<t\le1\) since \(25t^2-10t-5>0\). At \(r\) it is nonnegative there. The remaining linear factor is positive at \(r\) for \(t\le1\) (minimum at 1), and increases with \(q\) since \(15t>9\).
+
+\textbf{Proof of optimality.} The sign of \(H_0'\) is that of \(25q^2t^2+5q^2+5t^2-3\) by differentiation. At the crossing this polynomial equals \(10qt[(1-t)+q(5t-1)]\) and is positive except at grazing, where it vanishes. The sign of \(H_1'\) is that of \(W\). At \((0,T)\) this is \(27T-21<0\). The polynomial identity
+\[
+ \operatorname{Res}_t(C,W)=450(q-1)^2(5q^2-1)^3(15q^2-10q-1)^2
+\]
+follows by the Sylvester determinant, or by reducing \(W\) modulo C to \(lt+s\) and evaluating \(A^3(s^2-lsB/A+l^2E/A)\) for \(C=At^2+Bt+E\). 
+
+Thus the derivative remains negative along the crossing up to \(r\), where \(W(1)=2(3q-1)(5q^2-1)=0\). For \(q>r\) this last expression is positive. Strict convexity of branch 1 follows by expanding in eigenvectors, since the second derivative of \((t-q)^2/(t-\gamma)\) is \(2(\gamma-q)^2/(t-\gamma)^3\) and the top overlap is nonzero. Its derivative tends to minus infinity at g. These signs prove (6), including the unique minimizer. 
+
+In particular for \(0<q<r\) both \(j=0\) and \(j=1\) are necessary. For \(r\le q<g\) only \(j=1\) is needed. At \(q=0\) branch 0 alone suffices, and \(-1\) also ties in value at the dual optimum. There is no preference between simultaneous reversal of \(m\) and helicity.
+
+
+\section{Diagonal response and local intensity}
+\textbf{Theorem 5. Strict diagonal gap.} Consider the relaxed isotropic Mie class with independent electric and magnetic coefficients at each order, constant across \(m\) and satisfying \(|1+2t_l^p|\le1\). Material spheres may face additional restrictions. The dipole result is unchanged. \textbf{For L=2 the diagonal maximum is strictly smaller throughout \(0\le q<g\).} Compactness makes failure of equality sufficient. For fixed diagonal response the force decomposes by \(m\), so equality would hold for some single \(m\). 
+
+At \(0<q<r\) this contradicts the necessary mixture. At \(r\le q<g\) the only possible input for a single \(m\) is \(j=1\) (at \(r\) the positive derivative of branch 0 excludes it). The optimal \(d\) must preserve that helicity by square completion. Its ratios to \(a\) at each nonzero order are real. Equality in (2) requires each illuminated parity coefficient to be lossless, so each order has \(d\) equal to zero or \(-2\)a, with no generation from an unilluminated order. If both orders are active, \(Ga=(t+q)a/2\), whereas the first row gives \((Ga)_1=qa_1\), impossible for \(t>q\). If only order 1 is active the two rows give \(t=1-q\) and \((q-1/2)^2=3/20\), outside this range. If only order 2 is active they require \(t=1-q=1/3-q\).
+
+\textbf{Grazing case.} At grazing \(m=0\) has zero order-two input and needs nonzero order-two output. For \(|m|=1\), let \(p_+,p_-\) be the input powers in \(j=1,-1\). Substitution at \(T\) gives ratios \(-d_l/a_l\) of \(3\pm\sqrt{15}/2\) at order 1 and \(\mp3\sqrt{15}/10\) at order 2. The incident squared moduli within each order are proportional to the same \(p_\pm\). Equality of output and input norms separately at order 2 requires \((p_- -p_+)/(p_-+p_+)=3\sqrt{15}/20\). At order 1 it requires \((p_- -p_+)/(p_-+p_+)= (3+15/4)/(2\sqrt{15})\), which differs. This excludes all remaining cases.
+
+\textbf{Algebraic evaluation.} For clarity an exact, albeit more expensive, algebraic prescription for the diagonal value is as follows. In each fixed \(m\) let \(V\) have columns \(\sqrt{4\pi}a\) for the two unit helicity inputs, from the vectors whose outer products are \(2W_j\) above, converted by the real helicity Hadamard matrix to parity. Write \(G\) in those same coordinates. Set \(R=\operatorname{diag}(u_l^p-1)\), \(|u_l^p|=1\). Take the largest attainable real \(z\) among the finite \(m\) choices satisfying
+\[
+ \det[2z I - V^*(R^*GR+q(R+R^*))V]=0.
+\]
+This is a real polynomial projection with at most four circles. It can be evaluated by real quantifier elimination on real and imaginary parts, taking the rightmost endpoint. Indeed for fixed input and other coefficients the objective is affine in each complex \(u\) separately since \(G\) has zero parity diagonal, so a maximizing point exists on the circles. The determinant then optimizes the incident polarization exactly. This gives a decision procedure and strict comparison, not an evaluated phase diagram for spheres.
+
+\textbf{Corollary 2. Local electric intensity.} Finally, fixing only \(I_0=|E(0)|^2/(2Z)\) does not fix the ring norm. In the pulling range a pure \(m=0\) ring with azimuthal electric polarization has zero average electric vector but nonzero magnetic dipole projection (its averaged magnetic field has nonzero axial component). Call its projected vector \(a\). For any unit \(u\) near a top eigenvector with nonzero overlap with \(a\), the rank-one reflection of section 4 pulls. Add an arbitrarily large multiple of this dark electric input to a fixed nonzero-average ring. The numerator grows quadratically at unchanged \(I_0\). Thus that normalization gives infinity for general passive channels. A local energy density including both fields would be a different constraint.
+
+
+\section{Scope relative to prior work}
+\href{https://www.nature.com/articles/nphoton.2011.153}{Chen, Ng, Lin and Chan, Optical pulling force} and \href{https://pubmed.ncbi.nlm.nih.gov/22181730/}{Novitsky, Qiu and Wang, Single gradientless light beam drags particles as tractor beams} establish the single-beam momentum mechanism. The distinction between gradientless and general coherent fields is essential here.
+
+Wu and Novitsky, ``Finite-multipole accessibility of optical pulling'', \emph{J. Opt. Soc. Am. B} \textbf{43}(12), 2994--3002 (2026), DOI \href{https://doi.org/10.1364/JOSAB.612750}{10.1364/JOSAB.612750}, already report the generalized Rayleigh criterion, monotonicity and low-order transitions. Only abstract-level access was established. No priority is asserted for that framework or for results possibly contained in their full text.
+
+\href{https://arxiv.org/abs/quant-ph/0012006}{Bagan et al., Optimal encoding and decoding of a spin direction} relate directional fidelity to Jacobi and Legendre zeros. The spectral technique itself is established. The Maxwell spin weight and scalar degree comparison matter here.
+
+\href{https://arxiv.org/abs/1605.03945}{Rahimzadegan et al.} bound force and torque contributions for isotropic particles. \href{https://math.mit.edu/\string~stevenj/papers/LiuFa19.pdf}{Liu, Fan, Lee et al.} use quadratic scattering channels, passivity and illumination optimization. \href{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.125.263607}{Kuang and Miller} impose local conservation laws on polarization currents. Our passivity model does not enforce those additional spatial constraints. The particular results to compare further are the retained cross term with untruncated incident channels, exact cone transition and diagonal strictness. No exhaustive novelty clearance is claimed.
+
+
+\section{Verification boundary}
+The accompanying programs independently check exact finite algebra, not a formalization of the analysis in a proof assistant. They reconstruct the order-six matrix (including all lower principal truncations) by associated-Legendre differentiation and by Jacobi binomial expansion. For a 16-point Gauss--Legendre rule they use exact polynomial reduction against the node polynomial and independently the Laurent expansion of its quadrature Stieltjes transform. Indeed the rational function with denominator \(P\) and numerator \(\int (P(z)-P(x))/(z-x)\,dx\) has residues equal to the integrated cardinal polynomials. Fourier summation is exact on 29 roots of unity. Cross-helicity entries vanish pointwise. These realizations avoid approximate nodes. 
+
+They also check defining polynomials, enclosures, determinant identities by polynomial interpolation (degrees at most 12 in \(q\) and 4 in \(t\) after clearing denominators), the sample optimum and selected primal and cap tests. Each mutates all twelve certificate fields individually. 
+
+The general Maxwell derivation, all-order inequalities, asymptotics, realization arguments and semialgebraic procedures are analytic proofs. There is no machine verification of every theorem, no full numerical survey of the cap or Mie procedures, and no assertion of experimentally realizable scatterers.
+
+\textbf{AI assistance and review.} AI tools assisted with the mathematical development, verification code and manuscript preparation. A separate Gemini model reviewed the Codex-assisted work across two rounds. The first review prompted stronger certificate checks and boundary tests. The second reported no remaining blockers. This process provides an independent AI check across model families. It does not constitute external human peer review.
+
+\end{document}
